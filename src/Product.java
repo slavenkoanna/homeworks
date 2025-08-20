@@ -37,6 +37,17 @@ public class Product {
                     }
 
                     try {
+                        if (isValidWord(firstPart)) {
+                            System.err.println("Не введено наименование товара! Товар будет исключён из списка товаров.");
+                            productName = "";
+                        } else {
+                            productName = firstPart;
+                        }
+                    } catch (NumberFormatException e) {
+                        System.err.println("Ошибка!");
+                    }
+
+                    try {
                         int number = Integer.parseInt(secondPart);
                         if (number < 0) {
                             System.err.println("Стоимость товара не может быть отрицательной!" + number + " Товар " + productName + " исключён из списка товаров.");
@@ -120,4 +131,8 @@ public class Product {
         return (a == b) || (a != null && a.equals(b));
     }
 
+
+    private static boolean isValidWord(String word) {
+        return word.matches("[а-яА-Я]+"); // если говорим о Латинице
+    }
 }
